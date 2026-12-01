@@ -40,6 +40,19 @@ class MatrixDisplay:
                 "Use MatrixDisplay(preview=True) on Windows."
             )
 
+    def process_events(self):
+
+        if not self.preview:
+            return True
+
+        try:
+            self.root.update_idletasks()
+            self.root.update()
+            return True
+
+        except self.tk.TclError:
+            return False
+
     # ----------------------------------------------
     # Windows preview
     # ----------------------------------------------
@@ -169,7 +182,10 @@ class MatrixDisplay:
     def close(self):
 
         if self.preview:
-            self.root.destroy()
+            try:
+                self.root.destroy()
+            except self.tk.TclError:
+                pass
 
         elif self.matrix:
             self.matrix.Clear()
