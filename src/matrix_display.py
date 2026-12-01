@@ -88,17 +88,14 @@ class MatrixDisplay:
         from rgbmatrix import RGBMatrix, RGBMatrixOptions
 
         options = RGBMatrixOptions()
-
         options.rows = 64
         options.cols = 64
         options.chain_length = 1
         options.parallel = 1
-
         options.hardware_mapping = "adafruit-hat"
-
-        # These settings match your previous working setup.
         options.gpio_slowdown = 4
         options.disable_hardware_pulsing = True
+        options.drop_privileges = False
 
         self.matrix = RGBMatrix(options=options)
 

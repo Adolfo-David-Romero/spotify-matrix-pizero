@@ -105,7 +105,7 @@ def main():
                                     last_track_key = track_key
 
                                     # Save the current processed artwork.
-                                    artwork_processor.save(image)
+                                    # artwork_processor.save(image)
 
                                     print("Album artwork updated.")
 
